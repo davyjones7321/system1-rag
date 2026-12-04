@@ -1,0 +1,18 @@
+# Secrets
+.env
+.env.*
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Cache & data
+.cache/
+jev_cache/
+data/
+datasets/
+*.npy
+*.npz
