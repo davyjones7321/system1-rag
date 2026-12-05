@@ -1,3 +1,13 @@
+---
+title: System-1 RAG (Jev + LLM)
+emoji: ⚡
+colorFrom: blue
+colorTo: indigo
+sdk: gradio
+app_file: app.py
+pinned: false
+---
+
 # RAG-Jev: System 1 Retrieval + System 2 Generation
 
 An open-source, drop-in RAG pipeline that replaces traditional cross-encoder rerankers and noisy LLM filtering with **TypeSafe's System 1 model (Jev)** as a fast, calibrated gatekeeper, followed by your choice of **System 2 LLM** (`OpenAI`, `Gemini`, `Anthropic`, or any OpenAI-compatible endpoint).
