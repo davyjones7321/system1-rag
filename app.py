@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
@@ -41,16 +42,21 @@ def _embed_texts(texts: list[str]) -> np.ndarray:
     return np.asarray(vecs, dtype=np.float32)
 
 
-def _build_index_from_inputs(files: list[str] | None, pasted_text: str) -> HybridIndex:
+@lru_cache(maxsize=4)
+def _build_cached_index(file_key: tuple[str, ...], pasted_text: str) -> HybridIndex:
     chunks = []
-    if files:
-        for file_path in files:
-            chunks.extend(load_directory(Path(file_path)))
+    for file_path in file_key:
+        chunks.extend(load_directory(Path(file_path)))
     if pasted_text.strip():
         chunks.extend(chunk_text(pasted_text.strip(), doc_id="pasted_notes", source="user_input"))
     if not chunks:
         raise gr.Error("Upload at least one document (.txt, .md, .pdf, .docx, .jsonl) or paste text.")
     return HybridIndex(chunks, embed_fn=_embed_texts)
+
+
+def _build_index_from_inputs(files: list[str] | None, pasted_text: str) -> HybridIndex:
+    file_key = tuple(sorted(files)) if files else ()
+    return _build_cached_index(file_key, pasted_text.strip())
 
 
 def run_rag_demo(
