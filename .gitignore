@@ -22,3 +22,4 @@ build/
 *.npy
 *.npz
 eval/*.jsonl
+tourment/

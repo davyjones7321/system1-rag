@@ -20,8 +20,8 @@ Clone the repo, drop two API keys into `.env`, point to your local documents or 
 
 ### 1. Clone & Install
 ```bash
-git clone <your-repo-url>
-cd RAG-jev
+git clone https://github.com/davyjones7321/system1-rag.git
+cd system1-rag
 pip install -e ".[docs]"
 cp .env.example .env
 ```
@@ -96,4 +96,3 @@ Full comparison in [eval/BENCHMARK_100_REPORT.md](eval/BENCHMARK_100_REPORT.md):
 * `rag/` — Core pipeline (`models.py`, `ingest.py`, `retriever.py`, `vector_store.py`, `jev_client.py`, `jev_reranker.py`, `generator.py`, `multihop.py`, `pipeline.py`, `api.py`)
 * `eval/` — End-to-end evaluation & benchmark scripts (`e2e_eval.py`, `benchmark_100.py`, `kaggle_200_rerank.py`, `prepare_frames.py`)
 * `tests/` — Unit & integration test suite (`pytest -v`)
-* `tourment/` — Original 3-round tournament reranking experiment

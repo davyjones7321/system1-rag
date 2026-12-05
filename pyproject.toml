@@ -30,4 +30,4 @@ rag-jev = "rag.pipeline:main"
 include = ["rag*", "eval*"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests", "tourment"]
+testpaths = ["tests"]
