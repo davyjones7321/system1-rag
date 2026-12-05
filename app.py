@@ -7,6 +7,17 @@ from pathlib import Path
 from typing import Any
 
 import gradio as gr
+import numpy as np
+
+try:
+    import spaces
+
+    _gpu_decorator = spaces.GPU
+except ImportError:
+
+    def _gpu_decorator(fn):
+        return fn
+
 
 from rag.generator import generate_answer
 from rag.ingest import chunk_text, load_directory
@@ -14,6 +25,20 @@ from rag.jev_client import JevClient
 from rag.models import PipelineConfig
 from rag.pipeline import SHORT_CIRCUIT_MESSAGE, retrieve_with_gate
 from rag.retriever import HybridIndex
+
+
+@_gpu_decorator
+def _embed_texts(texts: list[str]) -> np.ndarray:
+    from sentence_transformers import SentenceTransformer
+
+    model = SentenceTransformer("BAAI/bge-small-en-v1.5")
+    vecs = model.encode(
+        texts,
+        batch_size=64,
+        normalize_embeddings=True,
+        show_progress_bar=False,
+    )
+    return np.asarray(vecs, dtype=np.float32)
 
 
 def _build_index_from_inputs(files: list[str] | None, pasted_text: str) -> HybridIndex:
@@ -25,7 +50,7 @@ def _build_index_from_inputs(files: list[str] | None, pasted_text: str) -> Hybri
         chunks.extend(chunk_text(pasted_text.strip(), doc_id="pasted_notes", source="user_input"))
     if not chunks:
         raise gr.Error("Upload at least one document (.txt, .md, .pdf, .docx, .jsonl) or paste text.")
-    return HybridIndex(chunks)
+    return HybridIndex(chunks, embed_fn=_embed_texts)
 
 
 def run_rag_demo(
