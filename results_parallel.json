@@ -1,0 +1,28 @@
+{
+  "queries": 50,
+  "stage1_top_n": 40,
+  "candidate_recall_at_40": 0.91,
+  "stage1_hybrid": {
+    "recall@5": 0.6913333333333334,
+    "recall@10": 0.826,
+    "ndcg@10": 0.6855707938628348,
+    "precision@5": 0.15200000000000002,
+    "latency_s_per_q": 0.12082160199963254
+  },
+  "jev_1round_parallel": {
+    "recall@5": 0.8293333333333334,
+    "recall@10": 0.8393333333333334,
+    "ndcg@10": 0.7582864586474731,
+    "precision@5": 0.188,
+    "latency_s_per_q": 0.8816924240006483,
+    "calls_per_q": 4.0,
+    "tokens_per_q": 17242.0,
+    "cost_per_q_usd": 0.0007241640000000001,
+    "mean_returned": 3.34,
+    "decisions": {
+      "pass": 48,
+      "short_circuit": 2,
+      "fallback": 0
+    }
+  }
+}

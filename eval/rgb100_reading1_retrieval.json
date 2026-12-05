@@ -1,0 +1,37 @@
+{
+  "total_queries": 100,
+  "answerable_queries": 70,
+  "unanswerable_queries": 30,
+  "stage1_hybrid": {
+    "avg_latency_ms": 183.2011,
+    "recall_at_8": 0.5694,
+    "recall_at_40": 0.9774
+  },
+  "arm_a_cross_encoder": {
+    "model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+    "avg_latency_ms": 7693.0087,
+    "recall_at_5": 0.4752,
+    "recall_at_8": 0.6766,
+    "ndcg_at_8": 0.8166,
+    "precision_at_5": 0.7543
+  },
+  "arm_b_jev_uncached": {
+    "model": "jev-1.13.0",
+    "threshold": 0.85,
+    "avg_latency_ms": 1457.4111,
+    "total_calls": 400,
+    "total_input_tokens": 1054773,
+    "total_cost_usd": 0.0443,
+    "gate_counts": {
+      "pass": 78,
+      "short_circuit": 22,
+      "fallback": 0
+    },
+    "false_refusal_rate_answerable": 0.0,
+    "pre_llm_rejection_rate_unanswerable": 0.7333,
+    "recall_at_5": 0.5845,
+    "recall_at_8": 0.7434,
+    "ndcg_at_8": 0.9102,
+    "precision_at_5": 0.9086
+  }
+}

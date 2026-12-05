@@ -1,6 +1,7 @@
 # Secrets
 .env
 .env.*
+!.env.example
 
 # Python
 .venv/
@@ -12,7 +13,12 @@ __pycache__/
 # Cache & data
 .cache/
 jev_cache/
+chroma_db/
 data/
 datasets/
+dist/
+build/
+*.egg-info/
 *.npy
 *.npz
+eval/*.jsonl

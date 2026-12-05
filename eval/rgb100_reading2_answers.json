@@ -1,0 +1,24 @@
+{
+  "total_queries": 100,
+  "answerable_queries": 70,
+  "unanswerable_queries": 30,
+  "llm": "gemini:gemini-3.5-flash-lite",
+  "arm_a_cross_encoder": {
+    "llm_calls": 100,
+    "avg_llm_latency_ms": 2628.3565,
+    "answerable_substring_match": 0.9714,
+    "answerable_token_f1": 0.2377,
+    "negative_rejection_rate": 0.4,
+    "unanswerable_hallucination_rate": 0.6
+  },
+  "arm_b_jev": {
+    "llm_calls": 78,
+    "llm_calls_skipped": 22,
+    "avg_llm_latency_ms_when_called": 2334.1524,
+    "answerable_substring_match": 0.9571,
+    "answerable_token_f1": 0.2378,
+    "pre_llm_rejection_rate": 0.7333,
+    "total_negative_rejection_rate": 0.7333,
+    "unanswerable_hallucination_rate": 0.2667
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "total_queries": 13,
+  "answerable_queries": 13,
+  "unanswerable_queries": 0,
+  "config": {
+    "stage1_top_n": 50,
+    "chunk_size_words": 300,
+    "chunk_overlap_words": 50,
+    "embed_model": "BAAI/bge-small-en-v1.5",
+    "rrf_k": 60,
+    "jev_model": "jev-1.13.0",
+    "jev_api_url": "https://api.typesafe.ai/v1/systemone",
+    "jev_group_size": 10,
+    "jev_threshold": 0.5,
+    "jev_final_max": 12,
+    "jev_concurrency": 8,
+    "jev_timeout_sec": 30.0,
+    "enable_safety_check": false,
+    "jev_include_clue": true,
+    "jev_clue_weight": 0.85,
+    "jev_use_cache": false,
+    "jev_cache_dir": "jev_cache",
+    "llm_provider": "gemini",
+    "llm_model": "gemini-3.8-flash",
+    "llm_timeout_sec": 30.0,
+    "llm_max_tokens": 1024,
+    "llm_temperature": 0.1,
+    "enable_multihop": false,
+    "multihop_max_hops": 2
+  },
+  "stage1": {
+    "avg_latency_ms": 139.692,
+    "avg_recall_at_n": 1.0
+  },
+  "jev_gate": {
+    "gate_counts": {
+      "pass": 13,
+      "short_circuit": 0,
+      "fallback": 0
+    },
+    "avg_latency_ms": 1010.3582,
+    "total_calls": 65,
+    "total_input_tokens": 332113,
+    "total_cost_usd": 0.013949,
+    "avg_recall_at_k": 0.9295,
+    "abstention_accuracy": 1.0,
+    "false_refusal_rate": 0.0,
+    "false_pass_rate": 0.0
+  },
+  "llm": {
+    "calls": 13,
+    "skipped_calls": 0,
+    "avg_latency_ms_when_called": 30437.6758
+  },
+  "answer_quality": {
+    "avg_exact_match": 0.0,
+    "avg_token_f1": 0.0055,
+    "avg_substring_match": 0.0769
+  },
+  "avg_total_latency_ms": 31587.8777
+}
